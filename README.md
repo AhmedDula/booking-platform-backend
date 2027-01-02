@@ -19,15 +19,20 @@ npm run dev            # nodemon, http://localhost:5000
 5. `modules/auth`, `modules/users`, `modules/properties`, `modules/rooms`,
    `modules/bookings`, `modules/reviews`, `modules/disputes`, `modules/admin`
 
+## Tests
+```bash
+npm test   # node:test unit suites in tests/ (no DB or env needed)
+```
+
 ## Smoke test
 ```bash
-curl http://localhost:5000/api/health
+curl http://localhost:5000/api/v1/health
 ```
 
 ## Notes
 - Multer is v2.x with a custom Cloudinary storage engine (not `multer-storage-cloudinary`,
   which conflicts with Cloudinary v2's peer dependency).
-- Idempotency-Key header is optional on `POST /api/bookings` to guard against
+- Idempotency-Key header is optional on `POST /api/v1/bookings` to guard against
   accidental double-submission.
 - This backend was built and route-tested without a live MongoDB instance available in
   the build environment — test the full DB-backed flow locally before deploying:
